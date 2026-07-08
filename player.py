@@ -1,6 +1,3 @@
-from board import FIELDS_LIST
-
-
 class Player:
     """"Class Player. Contains attributes:
         name: the name of the player
@@ -30,15 +27,14 @@ class Player:
             return False
         return locations[0] != locations[1] if len(fields_list) != 1 else True
 
-    def location_to_move(self):
+    def location_to_move(self, board):
         """Allows the player to input the locations of the spooky marks"""
-        locations = \
-            input("Please input the numbers of the fields: ").replace(' ', '')
-        fields_list = Player.fields_list_to_str(FIELDS_LIST)
-        if Player.valid_locations(locations, fields_list):
-            return [int(locations[0]), int(locations[1])]
-        else:
-            return self.location_to_move()
+        while True:
+            locations = \
+                input("Please input the numbers of the fields: ").replace(' ', '')
+            fields_list = Player.fields_list_to_str(board.fields_list())
+            if Player.valid_locations(locations, fields_list):
+                return [int(locations[0]), int(locations[1])]
 
     def choose_collapse(self, collapsing_fields, collapse_spooky_marks_dict):
         """Allows the player to choose the spooky mark which should
@@ -47,9 +43,7 @@ class Player:
         message1 = "To collapse please choose one of the marks "
         message2 = f"{list_of_marks} in field {collapsing_fields[0]}: "
         message = message1 + message2
-        choosen_one = input(message).upper().replace(' ', '')
-        if choosen_one in list_of_marks:
-            return choosen_one
-        else:
-            return self.choose_collapse(collapsing_fields,
-                                        collapse_spooky_marks_dict)
+        while True:
+            choosen_one = input(message).upper().replace(' ', '')
+            if choosen_one in list_of_marks:
+                return choosen_one

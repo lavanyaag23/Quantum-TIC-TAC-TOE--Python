@@ -1,17 +1,17 @@
 from random import choice
-from board import FIELDS_LIST
 
 
 class RandomComputer:
     @staticmethod
-    def location_to_move():
+    def location_to_move(board):
         """Randomly chooses two locations to place spooky marks"""
-        if len(FIELDS_LIST) == 1:
-            return FIELDS_LIST[0], FIELDS_LIST[0]
-        first_choice = choice(FIELDS_LIST)
+        fields_list = board.fields_list()
+        if len(fields_list) == 1:
+            return fields_list[0], fields_list[0]
+        first_choice = choice(fields_list)
         second_choice = first_choice
         while second_choice == first_choice:
-            second_choice = choice(FIELDS_LIST)
+            second_choice = choice(fields_list)
         return [first_choice, second_choice]
 
     @staticmethod
