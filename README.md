@@ -58,6 +58,12 @@ git clone https://github.com/lavanyaag23/Quantum-TIC-TAC-TOE--Python.git
 cd Quantum-TIC-TAC-TOE--Python
 ```
 
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
 ### Run the Game
 
 ```bash
@@ -78,8 +84,7 @@ Play against a computer that makes random valid moves.
 
 ### Player vs Smart AI
 
-Challenge an AI that evaluates collapse outcomes and attempts to maximize its chances of winning.
-
+Challenge an AI that places moves like the Random AI, but makes a strategic choice when resolving quantum collapses, evaluating which outcome improves its chances of winning.
 ---
 
 ## Quantum Mechanics in the Game ⚛️

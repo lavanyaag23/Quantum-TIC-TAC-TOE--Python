@@ -2,7 +2,6 @@ from termcolor import colored
 
 
 ROUNDS = 9
-FIELDS_LIST = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 NUMBER_SPOOKY_MARKS = 2
 BOARD_SIZE = 3
 COLOR = {'X': 'red', 'O': 'green'}
@@ -33,6 +32,7 @@ class Board:
         self._collapse_dict = {}
         self._spooky_marks_dict = {}
         self._fields_dict = {}
+        self._fields_list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
         self._winner_found = False
 
     def board(self):
@@ -46,6 +46,9 @@ class Board:
 
     def fields_dict(self):
         return self._fields_dict
+
+    def fields_list(self):
+        return self._fields_list
 
     def set_small_board(self, location, round, mark):
         """Places the spooky mark in a given field"""
@@ -180,12 +183,12 @@ class Board:
         return collapse_spooky_marks_dict
 
     def collapse(self, collapsing_fields, chosen_mark):
-        """Sets the board after collapse """
+        """Sets the board after collapse"""
         location = collapsing_fields[0]
-        for number_of_locations in range(len(self._spooky_marks_dict)):
+        while True:
             self.board()[location - 1] = [chosen_mark]
-            if location in FIELDS_LIST:
-                FIELDS_LIST.remove(location)
+            if location in self._fields_list:
+                self._fields_list.remove(location)
             self._spooky_marks_dict[chosen_mark] = []
             if location in self._collapse_dict:
                 del self._collapse_dict[location]
@@ -196,10 +199,15 @@ class Board:
                 if location in locations:
                     locations.remove(location)
                 self._spooky_marks_dict[mark] = locations
+
+            next_mark = None
             for mark in self._spooky_marks_dict:
                 if len(self._spooky_marks_dict[mark]) == 1:
-                    chosen_mark = mark
-                    location = self._spooky_marks_dict[chosen_mark][0]
+                    next_mark = mark
+            if next_mark is None:
+                break
+            chosen_mark = next_mark
+            location = self._spooky_marks_dict[chosen_mark][0]
 
     def handling_collapsing_fields(self, enemy, collapsing_fields):
         """Handles the collapse"""
@@ -343,13 +351,13 @@ class Board:
             if not self._winner_found:
                 if round % 2 == 1:
                     mark = 'X' + str(round)
-                    locations = player.location_to_move()
+                    locations = player.location_to_move(self)
                     self.placing_spooky_marks(round, mark, locations)
                     self.print_board()
                     self.collapsing_process(enemy, locations, mark)
                 else:
                     mark = 'O' + str(round)
-                    locations = enemy.location_to_move()
+                    locations = enemy.location_to_move(self)
                     self.placing_spooky_marks(round, mark, locations)
                     self.print_board()
                     self.collapsing_process(player, locations, mark)

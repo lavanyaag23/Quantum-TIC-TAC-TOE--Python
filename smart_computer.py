@@ -1,6 +1,6 @@
 from copy import deepcopy
 from random import choice
-from board import Board, FIELDS_LIST
+from board import Board
 
 
 class SmartComputer:
@@ -25,21 +25,22 @@ class SmartComputer:
         self._winner_found = False
 
     @staticmethod
-    def location_to_move():
+    def location_to_move(board):
         """Randomly chooses two locations to place the spooky marks"""
-        if len(FIELDS_LIST) == 1:
-            return FIELDS_LIST[0], FIELDS_LIST[0]
-        first_choice = choice(FIELDS_LIST)
+        fields_list = board.fields_list()
+        if len(fields_list) == 1:
+            return fields_list[0], fields_list[0]
+        first_choice = choice(fields_list)
         second_choice = first_choice
         while second_choice == first_choice:
-            second_choice = choice(FIELDS_LIST)
+            second_choice = choice(fields_list)
         return [first_choice, second_choice]
 
     def collapse(self, collapsing_fields, chosen_mark, current_board):
         """Collapses spooky marks into real marks"""
         current_spooky_marks_dict = deepcopy(self._spooky_marks_dict)
         location = collapsing_fields[0]
-        for num_of_locations in range(len(current_spooky_marks_dict)):
+        while True:
             current_board[location - 1] = [chosen_mark]
             for mark in current_spooky_marks_dict:
                 locations = current_spooky_marks_dict[mark]
@@ -48,11 +49,15 @@ class SmartComputer:
                 current_spooky_marks_dict[mark] = locations
             if chosen_mark in current_spooky_marks_dict.keys():
                 del current_spooky_marks_dict[chosen_mark]
+
+            next_mark = None
             for mark in current_spooky_marks_dict:
                 if len(current_spooky_marks_dict[mark]) == 1:
-                    chosen_mark = mark
-                    location = \
-                        current_spooky_marks_dict[chosen_mark][0]
+                    next_mark = mark
+            if next_mark is None:
+                break
+            chosen_mark = next_mark
+            location = current_spooky_marks_dict[chosen_mark][0]
         return current_board
 
     def winning_process(self, current_baord):
